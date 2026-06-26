@@ -1,0 +1,194 @@
+.race-controls,
+.row-actions,
+.car-panel {
+  display: flex;
+  align-items: center;
+}
+
+.race-controls,
+.row-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.control-panel,
+.car-row {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.control-panel {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: end;
+  padding: 14px;
+}
+
+.control-panel h3 {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  color: var(--text);
+  background: #fff;
+}
+
+input[type='color'] {
+  width: 56px;
+  padding: 3px;
+}
+
+.winner-banner {
+  margin: 0;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #14532d;
+  background: #f0fdf4;
+  font-weight: 800;
+}
+
+.garage-list {
+  display: grid;
+  gap: 12px;
+}
+
+.car-row {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+}
+
+.car-row.selected {
+  border-color: var(--accent);
+}
+
+.car-panel {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status-pill {
+  min-width: 82px;
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #fff;
+  background: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.status-pill.driving,
+.status-pill.finished {
+  background: var(--primary);
+}
+
+.status-pill.broken {
+  background: var(--danger);
+}
+
+.status-pill.starting,
+.status-pill.stopping {
+  background: var(--warning);
+}
+
+.race-track {
+  position: relative;
+  min-height: 72px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(23, 32, 42, 0.08) 1px, transparent 1px) 0 100% / 48px 10px repeat-x,
+    linear-gradient(180deg, #edf4f7 0%, #e1eaee 100%);
+}
+
+.race-track::after {
+  position: absolute;
+  right: 0;
+  bottom: 17px;
+  left: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #87929f 0 18px, transparent 18px 34px);
+  content: '';
+}
+
+.race-car {
+  position: absolute;
+  z-index: 1;
+  bottom: 16px;
+  left: 8px;
+  width: clamp(86px, 18vw, 126px);
+  transition-property: transform;
+  transition-timing-function: linear;
+  will-change: transform;
+}
+
+.race-car svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.finish-line {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  bottom: 8px;
+  width: 10px;
+  background:
+    linear-gradient(45deg, #111 25%, transparent 25%) 0 0 / 10px 10px,
+    linear-gradient(45deg, transparent 75%, #111 75%) 0 0 / 10px 10px,
+    linear-gradient(45deg, transparent 75%, #111 75%) 5px -5px / 10px 10px,
+    linear-gradient(45deg, #111 25%, #fff 25%) 5px 5px / 10px 10px;
+}
+
+@media (max-width: 720px) {
+  .car-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .race-controls {
+    width: 100%;
+  }
+
+  .race-controls .button {
+    flex: 1 1 0;
+  }
+
+  .control-grid,
+  .control-panel {
+    grid-template-columns: 1fr;
+  }
+
+  input[type='color'] {
+    width: 100%;
+  }
+
+  .row-actions .button {
+    flex: 1 1 calc(50% - 8px);
+  }
+}

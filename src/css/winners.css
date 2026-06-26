@@ -1,0 +1,32 @@
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.winners-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.winners-table th,
+.winners-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+  text-align: left;
+}
+
+.winners-table th {
+  color: var(--muted);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.winner-car {
+  display: block;
+  width: 88px;
+  height: auto;
+}

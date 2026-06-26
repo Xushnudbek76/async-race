@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit';
 
-import garageReducer from '../features/garage/garageSlice';
-import raceReducer from '../features/race/raceSlice';
-import winnersReducer from '../features/winners/winnersSlice';
+import garageReducer from './screens/garagePage/slice';
+import raceReducer from './screens/race/slice';
+import winnersReducer from './screens/winnersPage/slice';
 
 export const store = configureStore({
   reducer: {

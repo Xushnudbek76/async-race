@@ -1,0 +1,134 @@
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.topbar,
+.view-header,
+.pagination {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 20px;
+}
+
+.navigation {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  min-width: 96px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface);
+  text-align: center;
+  text-decoration: none;
+}
+
+.nav-link.active {
+  border-color: var(--primary);
+  color: #fff;
+  background: var(--primary);
+}
+
+.race-lock {
+  margin: 0 0 16px;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #713f12;
+  background: #fffbeb;
+}
+
+.view {
+  display: grid;
+  gap: 18px;
+}
+
+.view-header {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 8px 12px;
+  color: var(--text);
+  background: var(--surface-strong);
+  font-weight: 700;
+}
+
+.button.primary {
+  color: #fff;
+  background: var(--primary);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: var(--primary-strong);
+}
+
+.button.danger {
+  color: #fff;
+  background: var(--danger);
+}
+
+.button.danger:hover:not(:disabled) {
+  background: var(--danger-strong);
+}
+
+.button.ghost {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.button-icon {
+  display: inline-flex;
+}
+
+.pagination {
+  justify-content: center;
+  gap: 12px;
+}
+
+.page-indicator {
+  min-width: 110px;
+  color: var(--muted);
+  font-weight: 800;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 18px;
+  }
+
+  .topbar,
+  .view-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .navigation {
+    width: 100%;
+  }
+
+  .nav-link {
+    flex: 1 1 0;
+  }
+}
